@@ -1,0 +1,30 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Bootstrap cross-account Terraform role for the shared analytics account.
+
+Parameters:
+  ManagementAccountId:
+    Type: String
+    Default: '443568785165'
+  RoleName:
+    Type: String
+    Default: OrganizationAccountAccessRole
+
+Resources:
+  BootstrapRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Ref RoleName
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: !Sub arn:aws:iam::${ManagementAccountId}:root
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AdministratorAccess
+
+Outputs:
+  RoleArn:
+    Value: !GetAtt BootstrapRole.Arn
+

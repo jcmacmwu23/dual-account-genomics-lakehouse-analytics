@@ -1,0 +1,28 @@
+# Copy to terraform.tfvars and fill in. Apply from the ORG MANAGEMENT account
+# credentials - Terraform assumes analytics_tf_role_name in the analytics account.
+#
+# Prereqs (one-time, see README): the analytics account is invited into the Org
+# AND has a cross-account role (analytics_tf_role_name) that trusts management.
+#
+# The genomics producer values come from `terraform output` in project5 AFTER
+# its analytics add-on is applied.
+
+# Must match project5's region (the producer):
+aws_region   = "us-east-2"
+project_name = "biolake-analytics"
+
+# The account you got for project6:
+analytics_account_id = "542337759160"
+
+# --- From project5 (genomics-data / Account A) ---
+genomics_producer_account_id  = "111111111111"
+genomics_database             = "genomics-xacct_variants"
+genomics_data_access_role_arn = "arn:aws:iam::111111111111:role/genomics-xacct-xacct-data-access"
+
+analytics_bucket_name = "biolake-analytics-<your-suffix>"
+scripts_bucket_name   = "biolake-analytics-scripts-<your-suffix>"
+alarm_email           = "you@example.com"
+
+# Create the orchestrator role Project5's Airflow assumes to trigger this
+# account's Glue job + SageMaker pipeline (one DAG runs the whole flow):
+enable_cross_account_orchestration = true

@@ -1,0 +1,22 @@
+# Terraform
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/terraform.tfstate
+terraform/terraform.tfstate.*
+terraform/terraform.tfvars
+terraform/*.tfplan
+crash.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Airflow
+airflow.db
+airflow.cfg
+logs/
+standalone_admin_password.txt
+
+# OS
+.DS_Store

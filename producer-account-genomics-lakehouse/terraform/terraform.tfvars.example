@@ -1,0 +1,19 @@
+# Copy to terraform.tfvars and fill in. Apply with your shared-account creds
+# (the same account as projects 1-4). Single account - no Org, no member accounts.
+
+aws_region   = "us-east-2" # must match the project6 analytics account
+project_name = "genomics-xacct"
+
+# Globally-unique bucket names:
+lake_bucket_name    = "genomics-xacct-lake-<your-suffix>"
+scripts_bucket_name = "genomics-xacct-scripts-<your-suffix>"
+
+# MUST include the IAM identity you run Terraform as (user/role ARN), or the
+# first Lake Formation grant fails with AccessDenied:
+lf_admin_principal_arns = ["arn:aws:iam::<your-account-id>:role/<your-terraform-role>"]
+
+alarm_email = "you@example.com"
+
+# --- Optional: share variant tables with the project6 analytics account ---
+share_to_analytics_account_id = "542337759160"
+# analytics_glue_role_name defaults to "biolake-analytics-glue-job-role"

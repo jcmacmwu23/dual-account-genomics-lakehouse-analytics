@@ -1,0 +1,15 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": [
+          "arn:aws:iam::443568785165:root",
+          "arn:aws:iam::542337759160:root"
+        ]
+      },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}

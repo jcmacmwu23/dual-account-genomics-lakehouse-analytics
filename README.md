@@ -6,6 +6,18 @@ This repository packages a complete two-account AWS genomics platform:
 - an **analytics account** that consumes the shared data through Lake Formation and runs downstream analytics and ML
 - an **operations layer** with Airflow orchestration, CloudWatch monitoring, alarms, and a public status page
 
+## Project Motivation
+
+I designed this dual-account genomics lakehouse to reflect the architectural principles I learned while building and owning a production HR research data lake at Amazon. Rather than reproducing any proprietary implementation, this project applies the same core Data Engineering concepts—including account separation, governed data sharing, metadata management, scalable ETL pipelines, analytics-ready datasets, and infrastructure-as-code—to a genomics use case.
+
+This project also intentionally extends that production experience in two important ways.
+
+First, I chose **Apache Airflow** as the orchestration layer to automate the entire data platform. Unlike standalone ETL jobs, a production data platform requires centralized scheduling, dependency management, retries, monitoring, and operational visibility. Airflow provides a DAG-based orchestration framework that coordinates the complete genomics workflow—from ingestion through transformation, governed data sharing, downstream analytics, and machine learning. I intentionally selected Airflow because I wanted this project to represent a modern automated data engineering platform rather than a collection of individual processing jobs.
+
+Second, I wanted to evolve from the **data lake** architecture I worked with professionally to a modern **lakehouse** architecture by adopting **Apache Iceberg**. While the Amazon platform was built around a traditional data lake, this project explores how Iceberg enhances analytical data platforms with ACID transactions, schema evolution, partition evolution, time travel, and improved interoperability across analytics engines. This allowed me to learn and demonstrate modern lakehouse concepts while building on the production data engineering experience I gained at Amazon.
+
+Genomics is a natural domain for demonstrating these architectural patterns because sequencing datasets are large, continuously growing, and require strong governance, reproducibility, and scalable analytics. Rather than emphasizing biological algorithms, this project focuses on the cloud data engineering architecture needed to ingest, govern, share, and analyze scientific data at scale.
+
 ## Public Operations Dashboard
 
 - Public status page: [https://d3nagsrar4iv9x.cloudfront.net](https://d3nagsrar4iv9x.cloudfront.net)
